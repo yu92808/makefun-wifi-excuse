@@ -7,12 +7,14 @@ No network, no input files, no secrets: the line is a constant in this file.
 
 import os
 
+MAX_LEN = 160
+
 EXCUSE = "Sorry I dropped your call \u2014 the microwave challenged me to a duel over the 2.4 GHz band, and it fights dirty."
 
 
 def main() -> None:
     line = EXCUSE.strip()
-    assert 1 <= len(line) <= 160, f"entry must be 1-160 characters, got {len(line)}"
+    assert 1 <= len(line) <= MAX_LEN, f"entry must be 1-{MAX_LEN} characters, got {len(line)}"
     assert line.strip() == line, "entry must not be only white space"
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
